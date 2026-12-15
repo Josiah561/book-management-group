@@ -1,0 +1,7 @@
+# Keep secrets out of the repo
+.env
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
