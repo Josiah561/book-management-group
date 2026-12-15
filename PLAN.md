@@ -7,11 +7,11 @@
 
 | Member name | Role | Assigned tasks / features | Branch name(s) | Target date |
 | --- | --- | --- | --- | --- |
-| Bandong | Project Lead / Repo Maintainer; DevOps / Docker Engineer | Set up repo, collaborators, branch protection, and Projects board. Docker setup (`Dockerfile`, `docker-compose.yml`, `.env.example`, `.gitignore`). Landing page `src/index.php`. Merge-conflict exercise. Review and merge PRs. | `feature/repo-setup`, `feature/docker-setup`, `feature/index-page`, `chore/conflict-demo` | Dec 16 (setup, Docker); Dec 18 (conflict exercise, final check) |
-| Balderama | Database Engineer; Backend Developer (Create) | Database tables and seed data in `database/init.sql`. DB connection in `src/config/db.php`. Add book form and insert query in `src/books/add.php`. | `feature/database-setup`, `feature/add-book` | Dec 16 |
-| Balean | Backend Developer (Read / Search) | List books in `src/books/list.php`. Search by title or author. Filter by category. | `feature/list-books`, `feature/search-filter` | Dec 17 |
-| Baltazar | Backend Developer (Update); Categories | Edit book in `src/books/edit.php`. Categories add and list in `src/categories/`. | `feature/edit-book`, `feature/categories` | Dec 17 |
-| Baniago | Frontend / UI Developer; Backend Developer (Delete); QA / Documentation | Delete book with confirmation in `src/books/delete.php`. CSS in `src/assets/css/style.css`. JS in `src/assets/js/script.js`. Test all features, file bug Issues, write `README.md` with screenshots and Merge Conflict Log. | `feature/delete-book`, `feature/ui-styling`, `docs/readme` | Dec 17 (delete, CSS, JS); Dec 19 (QA, README) |
+| Bandong, Josiah S. | Project Lead / Repo Maintainer; DevOps / Docker Engineer | Set up repo, collaborators, branch protection, and Projects board. Docker setup (`Dockerfile`, `docker-compose.yml`, `.env.example`, `.gitignore`). Landing page `src/index.php`. Merge-conflict exercise. Review and merge PRs. | `feature/repo-setup`, `feature/docker-setup`, `feature/index-page`, `chore/conflict-demo` | Dec 16 (setup, Docker); Dec 18 (conflict exercise, final check) |
+| Balderama, Alexander | Database Engineer; Backend Developer (Create) | Database tables and seed data in `database/init.sql`. DB connection in `src/config/db.php`. Add book form and insert query in `src/books/add.php`. | `feature/database-setup`, `feature/add-book` | Dec 16 |
+| Balean, Pauleen | Backend Developer (Read / Search) | List books in `src/books/list.php`. Search by title or author. Filter by category. | `feature/list-books`, `feature/search-filter` | Dec 17 |
+| Baltazar, Ralph Christian J. | Backend Developer (Update); Categories | Edit book in `src/books/edit.php`. Categories add and list in `src/categories/`. | `feature/edit-book`, `feature/categories` | Dec 17 |
+| Baniago, Angel | Frontend / UI Developer; Backend Developer (Delete); QA / Documentation | Delete book with confirmation in `src/books/delete.php`. CSS in `src/assets/css/style.css`. JS in `src/assets/js/script.js`. Test all features, file bug Issues, write `README.md` with screenshots and Merge Conflict Log. | `feature/delete-book`, `feature/ui-styling`, `docs/readme` | Dec 17 (delete, CSS, JS); Dec 19 (QA, README) |
 
 ## Team agreements
 
