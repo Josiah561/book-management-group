@@ -1,8 +1,6 @@
 # Task Distribution Plan
 
 **Project:** Book Management System
-**Group:** Group ni Balderama
-**Repository:** https://github.com/Josiah561/book-management-group (replace with the real link)
 **Deadline:** December 19
 
 ## Task Distribution Plan
