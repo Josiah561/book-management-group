@@ -31,3 +31,17 @@ CREATE TABLE IF NOT EXISTS books (
         ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Seed data
+INSERT INTO categories (name) VALUES
+    ('Fiction'),
+    ('Non-Fiction'),
+    ('Science'),
+    ('Technology'),
+    ('History');
+
+INSERT INTO books (title, author, isbn, category_id, year_published, quantity) VALUES
+    ('To Kill a Mockingbird', 'Harper Lee',       '9780061120084', 1, 1960, 5),
+    ('A Brief History of Time', 'Stephen Hawking', '9780553380163', 3, 1988, 3),
+    ('Clean Code',            'Robert C. Martin',  '9780132350884', 4, 2008, 4),
+    ('Sapiens',               'Yuval Noah Harari', '9780062316097', 5, 2011, 2),
+    ('Educated',              'Tara Westover',     '9780399590504', 2, 2018, 6);
