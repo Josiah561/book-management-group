@@ -20,7 +20,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $old[$key] = trim($_POST[$key] ?? '');
     }
 
+    // Validation
+    if ($old['title'] === '' || mb_strlen($old['title']) > 255) {
+        $errors[] = 'Title is required (max 255 characters).';
+    }
+    if ($old['author'] === '' || mb_strlen($old['author']) > 255) {
+        $errors[] = 'Author is required (max 255 characters).';
+    }
 
+    $isbnClean = str_replace(['-', ' '], '', $old['isbn']);
+    if (!preg_match('/^(\d{10}|\d{13})$/', $isbnClean)) {
+        $errors[] = 'ISBN must be 10 or 13 digits.';
+    }
+
+    $validCategoryIds = array_column($categories, 'id');
+    if (!ctype_digit($old['category_id']) || !in_array((int) $old['category_id'], array_map('intval', $validCategoryIds), true)) {
+        $errors[] = 'Please choose a category.';
+    }
+
+    $currentYear = (int) date('Y');
+    if (!ctype_digit($old['year_published']) || (int) $old['year_published'] < 1000 || (int) $old['year_published'] > $currentYear) {
+        $errors[] = "Year published must be between 1000 and {$currentYear}.";
+    }
+
+    if (!ctype_digit($old['quantity'])) {
+        $errors[] = 'Quantity must be a whole number, 0 or more.';
+    }
 
     if (!$errors) {
         try {
