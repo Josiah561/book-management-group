@@ -3,6 +3,12 @@ require_once __DIR__ . '/../config/db.php';
 
 $search = trim($_GET['search'] ?? '');
 
+$categoryId = $_GET['category'] ?? '';
+
+$catStmt = $pdo->prepare('SELECT id, name FROM categories ORDER BY name');
+$catStmt->execute();
+$categories = $catStmt->fetchAll();
+
 $sql = 'SELECT b.id, b.title, b.author, b.isbn, c.name AS category, b.year_published, b.quantity
         FROM books b
         LEFT JOIN categories c ON c.id = b.category_id';
@@ -15,7 +21,10 @@ if ($search !== '') {
     $params[] = $like;
     $params[] = $like;
 }
-
+if ($categoryId !== '' && ctype_digit($categoryId)) {
+    $where[] = 'b.category_id = ?';
+    $params[] = (int) $categoryId;
+}
 if ($where) {
     $sql .= ' WHERE ' . implode(' AND ', $where);
 }
@@ -37,6 +46,15 @@ $books = $stmt->fetchAll();
     <form method="get">
         <input type="text" name="search" placeholder="Search by title or author"
             value="<?= htmlspecialchars($search) ?>">
+            <select name="category">
+                <option value="">All categories</option>
+                <?php foreach ($categories as $cat): ?>
+                    <option value="<?= (int) $cat['id'] ?>"
+                        <?= (string) $cat['id'] === $categoryId ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($cat['name']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
         <button type="submit">Search</button>
     </form>
     <a href="add.php">Add book</a>
