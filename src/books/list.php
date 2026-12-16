@@ -1,13 +1,28 @@
 <?php
 require_once __DIR__ . '/../config/db.php';
 
-$stmt = $pdo->prepare(
-    'SELECT b.id, b.title, b.author, b.isbn, c.name AS category, b.year_published, b.quantity
-     FROM books b
-     LEFT JOIN categories c ON c.id = b.category_id
-     ORDER BY b.title'
-);
-$stmt->execute();
+$search = trim($_GET['search'] ?? '');
+
+$sql = 'SELECT b.id, b.title, b.author, b.isbn, c.name AS category, b.year_published, b.quantity
+        FROM books b
+        LEFT JOIN categories c ON c.id = b.category_id';
+$where = [];
+$params = [];
+
+if ($search !== '') {
+    $where[] = '(b.title LIKE ? OR b.author LIKE ?)';
+    $like = '%' . $search . '%';
+    $params[] = $like;
+    $params[] = $like;
+}
+
+if ($where) {
+    $sql .= ' WHERE ' . implode(' AND ', $where);
+}
+$sql .= ' ORDER BY b.title';
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 $books = $stmt->fetchAll();
 
 ?>
@@ -19,6 +34,11 @@ $books = $stmt->fetchAll();
 </head>
 <body>
     <h1>Books</h1>
+    <form method="get">
+        <input type="text" name="search" placeholder="Search by title or author"
+            value="<?= htmlspecialchars($search) ?>">
+        <button type="submit">Search</button>
+    </form>
     <a href="add.php">Add book</a>
 
     <table border="1" cellpadding="6">
