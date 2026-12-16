@@ -74,7 +74,7 @@ $books = $stmt->fetchAll();
             <tr>
                 <td><?= htmlspecialchars($book['title']) ?></td>
                 <td><?= htmlspecialchars($book['author']) ?></td>
-                <td><?= htmlspecialchars($book['isbn']) ?></td>
+                <td><?= htmlspecialchars($book['isbn'] ?? '') ?></td>
                 <td><?= htmlspecialchars($book['category'] ?? 'Uncategorized') ?></td>
                 <td><?= (int) $book['year_published'] ?></td>
                 <td><?= (int) $book['quantity'] ?></td>
