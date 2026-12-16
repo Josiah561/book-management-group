@@ -1,0 +1,52 @@
+<?php
+require_once __DIR__ . '/../config/db.php';
+
+$stmt = $pdo->prepare(
+    'SELECT b.id, b.title, b.author, b.isbn, c.name AS category, b.year_published, b.quantity
+     FROM books b
+     LEFT JOIN categories c ON c.id = b.category_id
+     ORDER BY b.title'
+);
+$stmt->execute();
+$books = $stmt->fetchAll();
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Books</title>
+</head>
+<body>
+    <h1>Books</h1>
+    <a href="add.php">Add book</a>
+
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>Title</th><th>Author</th><th>ISBN</th><th>Category</th>
+                <th>Year</th><th>Qty</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php if (count($books) === 0): ?>
+            <tr><td colspan="7">No books found.</td></tr>
+        <?php endif; ?>    
+        <?php foreach ($books as $book): ?>
+            <tr>
+                <td><?= htmlspecialchars($book['title']) ?></td>
+                <td><?= htmlspecialchars($book['author']) ?></td>
+                <td><?= htmlspecialchars($book['isbn']) ?></td>
+                <td><?= htmlspecialchars($book['category'] ?? 'Uncategorized') ?></td>
+                <td><?= (int) $book['year_published'] ?></td>
+                <td><?= (int) $book['quantity'] ?></td>
+                <td>
+                    <a href="edit.php?id=<?= (int) $book['id'] ?>">Edit</a>
+                    <a href="delete.php?id=<?= (int) $book['id'] ?>">Delete</a>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</body>
+</html>
