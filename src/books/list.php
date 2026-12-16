@@ -29,6 +29,9 @@ $books = $stmt->fetchAll();
             </tr>
         </thead>
         <tbody>
+        <?php if (count($books) === 0): ?>
+            <tr><td colspan="7">No books found.</td></tr>
+        <?php endif; ?>    
         <?php foreach ($books as $book): ?>
             <tr>
                 <td><?= htmlspecialchars($book['title']) ?></td>
