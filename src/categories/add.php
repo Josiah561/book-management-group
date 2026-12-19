@@ -45,8 +45,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Add Category</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+<nav aria-label="Main navigation">
+    <a href="../index.php">Home</a>
+    <a href="../books/list.php">Books</a>
+    <a href="../books/add.php">Add Book</a>
+    <a href="list.php">Categories</a>
+    <a href="add.php">Add Category</a>
+</nav>
 <main class="container">
     <h1>Add Category</h1>
 
@@ -60,17 +68,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     <?php endif; ?>
 
-    <form method="post" action="add.php">
-        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+    <div class="card">
+        <form method="post" action="add.php">
+            <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
 
-        <label for="name">Category Name</label>
-        <input type="text" id="name" name="name" maxlength="100" required value="<?= e($name) ?>">
+            <label for="name">Category Name</label>
+            <input type="text" id="name" name="name" maxlength="100" required value="<?= e($name) ?>">
 
-        <div>
-            <button type="submit">Add Category</button>
-            <a class="btn btn-secondary" href="list.php">Cancel</a>
-        </div>
-    </form>
+            <div>
+                <button type="submit">Add Category</button>
+                <a class="btn btn-secondary" href="list.php">Cancel</a>
+            </div>
+        </form>
+    </div>
 </main>
+<script src="../assets/js/script.js"></script>
 </body>
 </html>

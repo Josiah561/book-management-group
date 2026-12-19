@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/../config/db.php';
 
+$added = isset($_GET['added']);
+
 $stmt = $pdo->prepare(
     'SELECT c.id, c.name, COUNT(b.id) AS book_count
      FROM categories c
@@ -17,10 +19,22 @@ $categories = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Categories</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+<nav aria-label="Main navigation">
+    <a href="../index.php">Home</a>
+    <a href="../books/list.php">Books</a>
+    <a href="../books/add.php">Add Book</a>
+    <a href="list.php">Categories</a>
+    <a href="add.php">Add Category</a>
+</nav>
 <main class="container">
     <h1>Categories</h1>
+
+    <?php if ($added): ?>
+        <p class="alert alert-success" role="status">Category added successfully.</p>
+    <?php endif; ?>
 
     <p><a class="btn" href="add.php">Add Category</a></p>
 
@@ -53,5 +67,6 @@ $categories = $stmt->fetchAll();
         </tbody>
     </table>
 </main>
+<script src="../assets/js/script.js"></script>
 </body>
 </html>
