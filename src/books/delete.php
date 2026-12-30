@@ -38,10 +38,6 @@ if (!$id) {
     }
 }
 
-function e($value): string
-{
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -49,7 +45,7 @@ function e($value): string
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Delete Book</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 <main class="container">
@@ -77,6 +73,6 @@ function e($value): string
         <a class="btn btn-secondary" href="list.php">Back to list</a>
     <?php endif; ?>
 </main>
-<script src="/assets/js/script.js"></script>
+<script src="../assets/js/script.js"></script>
 </body>
 </html>
