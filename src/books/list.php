@@ -1,13 +1,37 @@
 <?php
 require_once __DIR__ . '/../config/db.php';
 
-$stmt = $pdo->prepare(
-    'SELECT b.id, b.title, b.author, b.isbn, c.name AS category, b.year_published, b.quantity
-     FROM books b
-     LEFT JOIN categories c ON c.id = b.category_id
-     ORDER BY b.title'
-);
-$stmt->execute();
+$search = trim($_GET['search'] ?? '');
+
+$categoryId = $_GET['category'] ?? '';
+
+$catStmt = $pdo->prepare('SELECT id, name FROM categories ORDER BY name');
+$catStmt->execute();
+$categories = $catStmt->fetchAll();
+
+$sql = 'SELECT b.id, b.title, b.author, b.isbn, c.name AS category, b.year_published, b.quantity
+        FROM books b
+        LEFT JOIN categories c ON c.id = b.category_id';
+$where = [];
+$params = [];
+
+if ($search !== '') {
+    $where[] = '(b.title LIKE ? OR b.author LIKE ?)';
+    $like = '%' . $search . '%';
+    $params[] = $like;
+    $params[] = $like;
+}
+if ($categoryId !== '' && ctype_digit($categoryId)) {
+    $where[] = 'b.category_id = ?';
+    $params[] = (int) $categoryId;
+}
+if ($where) {
+    $sql .= ' WHERE ' . implode(' AND ', $where);
+}
+$sql .= ' ORDER BY b.title';
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 $books = $stmt->fetchAll();
 
 ?>
@@ -19,6 +43,20 @@ $books = $stmt->fetchAll();
 </head>
 <body>
     <h1>Books</h1>
+    <form method="get">
+        <input type="text" name="search" placeholder="Search by title or author"
+            value="<?= htmlspecialchars($search) ?>">
+            <select name="category">
+                <option value="">All categories</option>
+                <?php foreach ($categories as $cat): ?>
+                    <option value="<?= (int) $cat['id'] ?>"
+                        <?= (string) $cat['id'] === $categoryId ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($cat['name']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        <button type="submit">Search</button>
+    </form>
     <a href="add.php">Add book</a>
 
     <table border="1" cellpadding="6">
@@ -36,7 +74,7 @@ $books = $stmt->fetchAll();
             <tr>
                 <td><?= htmlspecialchars($book['title']) ?></td>
                 <td><?= htmlspecialchars($book['author']) ?></td>
-                <td><?= htmlspecialchars($book['isbn']) ?></td>
+                <td><?= htmlspecialchars($book['isbn'] ?? '') ?></td>
                 <td><?= htmlspecialchars($book['category'] ?? 'Uncategorized') ?></td>
                 <td><?= (int) $book['year_published'] ?></td>
                 <td><?= (int) $book['quantity'] ?></td>
