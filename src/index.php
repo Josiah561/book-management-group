@@ -15,7 +15,7 @@
     <a href="categories/add.php">Add Category</a>
 </nav>
 <main class="container">
-    <h1>Book Management System</h1>
+    <h1>Book Management System &ndash; Home</h1>
 
     <p>Manage your library in one place. Add books, search and filter the list, edit details, and organize everything by category.</p>
 
