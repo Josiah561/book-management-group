@@ -139,7 +139,7 @@ The exercise in `PLAN.md` uses the main heading line of `src/index.php`.
 
 **Branches:**
 - `chore/conflict-demo` (Bandong) changed the heading to `Book Management System &ndash; Home`.
-- `feature/index-page` (Baniago) changed the same heading to `Welcome to the Book Management System`.
+- `feature/index-page` (Bandong) changed the same heading to `Welcome to the Book Management System`.
 
 **What happened:**
 1. The first PR (`chore/conflict-demo`) was merged into `main`.
