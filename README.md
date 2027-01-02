@@ -101,18 +101,16 @@ Requirements: Docker Desktop (with Docker Compose).
 
 ## Screenshots
 
-> QA to add screenshots in `docs/screenshots/` before the final push.
-
 | Screen | Screenshot |
 | --- | --- |
-| Landing page | `docs/screenshots/home.png` |
-| Book list | `docs/screenshots/books-list.png` |
-| Search and filter | `docs/screenshots/search-filter.png` |
-| Add book | `docs/screenshots/add-book.png` |
-| Edit book | `docs/screenshots/edit-book.png` |
-| Delete confirmation | `docs/screenshots/delete-book.png` |
-| Categories | `docs/screenshots/categories.png` |
-| phpMyAdmin | `docs/screenshots/phpmyadmin.png` |
+| Landing page | ![Landing page](docs/screenshots/home.png) |
+| Book list | ![Book list](docs/screenshots/books-list.png) |
+| Search and filter | ![Search and filter](docs/screenshots/search-filter.png) |
+| Add book | ![Add book](docs/screenshots/add-book.png) |
+| Edit book | ![Edit book](docs/screenshots/edit-book.png) |
+| Delete confirmation | ![Delete confirmation](docs/screenshots/delete-book.png) |
+| Categories | ![Categories](docs/screenshots/categories.png) |
+| phpMyAdmin login | ![phpMyAdmin login](docs/screenshots/phpmyadmin-login.png) |
 
 ## Team members
 
@@ -178,4 +176,4 @@ The other lines of the page were the same on both branches, so only this line ne
 - `docs/screenshots/merge-conflict.png` -- GitHub shows the conflict on the PR
 - `docs/screenshots/merge-conflict-resolved.png` -- the resolved file and the commit
 
-> QA to add both screenshots in `docs/screenshots/` before the final push.
+> Add these two screenshots after the conflict happens on GitHub.
