@@ -140,27 +140,28 @@ The exercise in `PLAN.md` uses the main heading line of `src/index.php`.
 - `feature/index-page` (Bandong) changed the same heading to `Welcome to the Book Management System`.
 
 **What happened:**
-1. The first PR (`chore/conflict-demo`) was merged into `main`.
-2. The second PR (`feature/index-page`) showed a merge conflict on the same line in `src/index.php`.
+1. PR #22 (`chore/conflict-demo`) merged into `main` first (merge commit `5b21cac`).
+2. PR #23 (`feature/index-page`) then showed a merge conflict on the same line in `src/index.php`.
 3. The conflict was resolved locally with:
 
    ```bash
    git checkout feature/index-page
-   git pull origin main
+   git fetch origin
+   git merge origin/main
    # edit src/index.php, keep the correct line, remove the conflict markers
    git add src/index.php
    git commit -m "Resolve merge conflict in index.php"
-   git push
+   git push origin feature/index-page
    ```
 
 **Conflict markers seen in `src/index.php`:**
 
 ```text
 <<<<<<< HEAD
-    <h1>Book Management System &ndash; Home</h1>
-=======
     <h1>Welcome to the Book Management System</h1>
->>>>>>> feature/index-page
+=======
+    <h1>Book Management System &ndash; Home</h1>
+>>>>>>> origin/main
 ```
 
 **Resolution:** kept the heading from `main`:
@@ -169,11 +170,12 @@ The exercise in `PLAN.md` uses the main heading line of `src/index.php`.
     <h1>Book Management System &ndash; Home</h1>
 ```
 
-The other lines of the page were the same on both branches, so only this line needed a fix. The resolved file was committed as `Resolve merge conflict in index.php` and pushed to `feature/index-page`. After that the PR merged with no conflict.
+The other lines of the page were the same on both branches, so only this line needed a fix. The resolved file was committed as `dc73590` "Resolve merge conflict in index.php" and pushed to `feature/index-page`. After that PR #23 merged with no conflict.
 
-**Screenshots:**
+**Screenshots** (terminal captures of the real merge and resolution):
 
-- `docs/screenshots/merge-conflict.png` -- GitHub shows the conflict on the PR
-- `docs/screenshots/merge-conflict-resolved.png` -- the resolved file and the commit
+![Merge conflict in src/index.php](docs/screenshots/merge-conflict.png)
 
-> Add these two screenshots after the conflict happens on GitHub.
+![Merge conflict resolved in src/index.php](docs/screenshots/merge-conflict-resolved.png)
+
+> Lesson: agree on who edits a shared file, and merge small PRs early. When both branches change the same line, fix it in a local merge before the PR review.
