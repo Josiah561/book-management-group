@@ -39,9 +39,19 @@ $books = $stmt->fetchAll();
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Books</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+<nav aria-label="Main navigation">
+    <a href="../index.php">Home</a>
+    <a href="list.php">Books</a>
+    <a href="add.php">Add Book</a>
+    <a href="../categories/list.php">Categories</a>
+    <a href="../categories/add.php">Add Category</a>
+</nav>
+<main class="container">
     <h1>Books</h1>
     <form method="get">
         <input type="text" name="search" placeholder="Search by title or author"
@@ -86,5 +96,7 @@ $books = $stmt->fetchAll();
         <?php endforeach; ?>
         </tbody>
     </table>
+</main>
+    <script src="../assets/js/script.js"></script>
 </body>
 </html>
